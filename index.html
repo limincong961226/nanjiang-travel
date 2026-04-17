@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南疆·帕米尔高原 8日旅行全攻略</title>
+<style>
+
+
+
+
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+:root {
+  --sand: #F5F0E8; --sand-deep: #EDE5D8; --terracotta: #C4654A; --terracotta-light: #E8917A;
+  --sky: #5B8FA8; --sky-deep: #3D6E85; --glacier: #A8D0DB; --glacier-pale: #D4EBF0;
+  --gold: #D4A843; --gold-light: #F0DBA8; --night: #2C3440; --night-soft: #3D4A58;
+  --stone: #8B8578; --snow: #FAFAF8; --rose: #D4857A; --sage: #8BA88B; --sage-light: #C5D9C0;
+  --purple-dust: #9B8EC4; --radius: 20px; --radius-sm: 12px;
+  --shadow: 0 2px 20px rgba(44,52,64,0.06); --shadow-hover: 0 8px 32px rgba(44,52,64,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans SC',-apple-system,'PingFang SC',sans-serif; background:var(--sand); color:var(--night); line-height:1.8; -webkit-font-smoothing:antialiased; }
+
+/* HERO */
+.hero { position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:flex-end; padding:60px 24px 48px; overflow:hidden;
+  background: linear-gradient(180deg,rgba(44,52,64,0) 0%,rgba(44,52,64,0.15) 30%,rgba(44,52,64,0.65) 100%),
+    linear-gradient(135deg,#5B8FA8 0%,#C4654A 40%,#D4A843 70%,#3D6E85 100%);
+}
+.hero::before { content:''; position:absolute; inset:0; opacity:0.85;
+  background:url("data:image/svg+xml,%3Csvg width='800' height='600' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%235B8FA8'/%3E%3Cstop offset='40%25' stop-color='%23A8D0DB'/%3E%3Cstop offset='60%25' stop-color='%23F5F0E8'/%3E%3Cstop offset='100%25' stop-color='%23C4654A' stop-opacity='0.3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23s)' width='800' height='600'/%3E%3Cpath d='M0 340 L120 220 L200 280 L320 180 L400 240 L480 160 L560 230 L650 190 L750 260 L800 220 L800 600 L0 600Z' fill='%23FAFAF8' opacity='0.9'/%3E%3Cpath d='M0 380 L100 300 L180 340 L280 260 L380 320 L450 250 L550 310 L640 270 L720 320 L800 280 L800 600 L0 600Z' fill='%23EDE5D8' opacity='0.7'/%3E%3C/svg%3E") center/cover no-repeat;
+}
+.hero-content { position:relative; z-index:2; max-width:680px; margin:0 auto; text-align:center; }
+.hero-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.2); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.3); padding:8px 20px; border-radius:50px; font-size:13px; font-weight:500; color:#fff; margin-bottom:24px; letter-spacing:1px; }
+.hero-title { font-family:'Noto Serif SC',serif; font-size:clamp(36px,8vw,56px); font-weight:700; color:#fff; line-height:1.25; margin-bottom:16px; text-shadow:0 2px 40px rgba(0,0,0,0.15); }
+.hero-subtitle { font-size:15px; color:rgba(255,255,255,0.9); font-weight:300; letter-spacing:2px; margin-bottom:32px; }
+.hero-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.hero-tag { background:rgba(255,255,255,0.15); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.2); padding:6px 16px; border-radius:50px; font-size:12px; color:rgba(255,255,255,0.95); }
+.scroll-hint { position:absolute; bottom:20px; left:50%; transform:translateX(-50%); z-index:2; animation:bounce 2s infinite; }
+.scroll-hint span { display:block; width:24px; height:24px; border-right:2px solid rgba(255,255,255,0.5); border-bottom:2px solid rgba(255,255,255,0.5); transform:rotate(45deg); }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(10px);} }
+
+/* CONTAINER */
+.container { max-width:820px; margin:0 auto; padding:0 20px; }
+
+/* DAY SECTION */
+.day-section { padding:56px 0 0; }
+.day-hero { position:relative; border-radius:var(--radius); overflow:hidden; margin-bottom:24px; height:200px; display:flex; align-items:flex-end; padding:24px; }
+.day-hero-bg { position:absolute; inset:0; background-size:cover; background-position:center; }
+.day-hero::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 30%,rgba(44,52,64,0.7) 100%); }
+.day-hero-content { position:relative; z-index:2; color:#fff; width:100%; }
+.day-hero-num { font-family:'Noto Serif SC',serif; font-size:14px; font-weight:700; background:rgba(255,255,255,0.25); backdrop-filter:blur(10px); padding:4px 16px; border-radius:50px; display:inline-block; margin-bottom:8px; }
+.day-hero-title { font-family:'Noto Serif SC',serif; font-size:24px; font-weight:700; margin-bottom:4px; }
+.day-hero-date { font-size:13px; opacity:0.85; }
+
+/* WEATHER BAR */
+.weather-bar { display:flex; align-items:center; gap:16px; background:#fff; border-radius:var(--radius); padding:16px 24px; box-shadow:var(--shadow); margin-bottom:16px; flex-wrap:wrap; }
+.wb-icon { font-size:32px; }
+.wb-temp { font-family:'Noto Serif SC',serif; font-size:22px; font-weight:700; }
+.wb-desc { font-size:13px; color:var(--stone); flex:1; min-width:120px; }
+.wb-tags { display:flex; gap:6px; flex-wrap:wrap; }
+.wb-tag { font-size:11px; padding:4px 10px; border-radius:50px; font-weight:500; }
+.wb-tag.warn { background:rgba(196,101,74,0.1); color:var(--terracotta); }
+.wb-tag.info { background:var(--glacier-pale); color:var(--sky-deep); }
+.wb-tag.good { background:var(--sage-light); color:var(--sage); }
+
+/* CONTENT CARD */
+.card { background:#fff; border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); margin-bottom:16px; transition:all 0.3s; }
+.card:hover { box-shadow:var(--shadow-hover); transform:translateY(-2px); }
+.card-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:600; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.card-subtitle { font-size:13px; color:var(--stone); margin-bottom:16px; }
+
+/* IMAGE GRID */
+.img-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin:16px 0; border-radius:var(--radius-sm); overflow:hidden; }
+.img-grid img { width:100%; height:120px; object-fit:cover; border-radius:8px; transition:transform 0.3s; cursor:pointer; }
+.img-grid img:hover { transform:scale(1.05); }
+.img-caption { font-size:11px; color:var(--stone); text-align:center; margin-top:4px; }
+
+/* TIP LIST */
+.tip-list { list-style:none; padding:0; }
+.tip-list li { padding:8px 0 8px 28px; font-size:14px; color:var(--night-soft); border-bottom:1px solid var(--sand); position:relative; line-height:1.6; }
+.tip-list li:last-child { border-bottom:none; }
+.tip-list li::before { content:attr(data-icon); position:absolute; left:0; font-size:14px; }
+
+/* POCKET3 TIPS */
+.pocket3-bar { display:flex; align-items:center; gap:12px; background:linear-gradient(135deg,var(--night),#3a2a1a); border-radius:var(--radius-sm); padding:14px 20px; color:#fff; margin:12px 0; font-size:13px; }
+.pocket3-bar .p3-icon { font-size:20px; }
+.pocket3-bar strong { color:var(--gold-light); }
+
+/* OUTFIT MINI */
+.outfit-row { display:flex; gap:12px; align-items:center; padding:12px 16px; background:var(--sand); border-radius:var(--radius-sm); margin:8px 0; }
+.outfit-colors { display:flex; gap:4px; }
+.outfit-dot { width:16px; height:16px; border-radius:50%; border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,0.15); }
+.outfit-text { flex:1; font-size:13px; color:var(--night-soft); }
+
+/* FOOD MINI */
+.food-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--sand); }
+.food-row:last-child { border-bottom:none; }
+.food-emoji { font-size:28px; }
+.food-info { flex:1; }
+.food-name { font-weight:600; font-size:14px; }
+.food-desc { font-size:12px; color:var(--stone); }
+
+/* PROPOSAL SECRET */
+.proposal-card { background:linear-gradient(135deg,#2C3440 0%,#4A2838 50%,#3D2848 100%); border-radius:var(--radius); padding:32px 28px; color:#fff; margin-bottom:16px; position:relative; overflow:hidden; }
+.proposal-card::before { content:'💍'; position:absolute; right:20px; top:20px; font-size:48px; opacity:0.15; }
+.proposal-card .card-title { color:#fff; }
+.proposal-card .secret-badge { display:inline-flex; align-items:center; gap:4px; background:rgba(155,142,196,0.3); padding:4px 12px; border-radius:50px; font-size:11px; color:var(--gold-light); margin-bottom:12px; }
+.proposal-card p { font-size:14px; color:rgba(255,255,255,0.85); line-height:1.7; margin-bottom:8px; }
+.proposal-timeline { list-style:none; padding:0; margin-top:16px; }
+.proposal-timeline li { padding:8px 0 8px 24px; font-size:13px; color:rgba(255,255,255,0.8); position:relative; border-left:2px solid rgba(255,255,255,0.15); margin-left:8px; }
+.proposal-timeline li::before { content:''; width:10px; height:10px; border-radius:50%; background:var(--rose); position:absolute; left:-6px; top:12px; }
+
+/* FLIGHT CARD */
+.flight-card { background:#fff; border-radius:var(--radius); padding:20px 24px; box-shadow:var(--shadow); margin-bottom:12px; display:flex; align-items:center; gap:16px; position:relative; overflow:hidden; }
+.flight-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--sky); }
+.flight-card.dark { background:linear-gradient(135deg,var(--night),var(--night-soft)); color:#fff; }
+.flight-card.dark::before { background:var(--purple-dust); }
+.flight-card.dark .fl-label { color:rgba(255,255,255,0.5); }
+.flight-card.dark .fl-city { color:rgba(255,255,255,0.9); }
+.flight-card.return::before { background:var(--gold); }
+.fl-icon { font-size:28px; }
+.fl-body { flex:1; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.fl-endpoint { text-align:center; min-width:55px; }
+.fl-time { font-family:'Noto Serif SC',serif; font-size:20px; font-weight:700; }
+.fl-city { font-size:13px; color:var(--night-soft); }
+.fl-label { font-size:11px; color:var(--stone); }
+.fl-line { flex:1; min-width:40px; height:2px; background:var(--sand-deep); position:relative; }
+.flight-card.dark .fl-line { background:rgba(255,255,255,0.15); }
+.fl-line::after { content:'✈'; position:absolute; right:-2px; top:-9px; font-size:12px; opacity:0.5; }
+.fl-badge { font-size:11px; padding:3px 10px; border-radius:50px; font-weight:600; white-space:nowrap; }
+.fl-badge.ok { background:rgba(139,168,139,0.12); color:var(--sage); }
+.fl-badge.wait { background:rgba(212,168,67,0.12); color:var(--gold); }
+.fl-badge.night { background:rgba(155,142,196,0.15); color:var(--purple-dust); }
+.fl-connector { font-size:12px; color:var(--stone); padding:4px 0 4px 44px; }
+
+/* CHECKLIST */
+.check-list { list-style:none; padding:0; }
+.check-list li { display:flex; align-items:flex-start; gap:10px; padding:6px 0; font-size:13px; color:var(--night-soft); }
+.check-box { flex-shrink:0; width:18px; height:18px; border:2px solid var(--glacier); border-radius:5px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; margin-top:2px; }
+.check-box.checked { background:var(--sage); border-color:var(--sage); }
+.check-box.checked::after { content:'✓'; color:#fff; font-size:11px; font-weight:700; }
+
+/* ALERT */
+.alert { border-radius:var(--radius-sm); padding:16px 20px; display:flex; gap:12px; align-items:flex-start; margin:8px 0; font-size:13px; color:var(--night-soft); line-height:1.6; }
+.alert.danger { background:linear-gradient(135deg,#FFF5F5,#FFF0ED); border:1px solid rgba(196,101,74,0.12); }
+.alert.warn { background:linear-gradient(135deg,#FFFBF0,#FFF8E8); border:1px solid rgba(212,168,67,0.12); }
+.alert.info { background:linear-gradient(135deg,#F0F8FF,#EDF5FA); border:1px solid rgba(91,143,168,0.12); }
+.alert-icon { font-size:20px; flex-shrink:0; }
+
+/* DIVIDER */
+.divider { display:flex; align-items:center; gap:16px; padding:40px 0 0; }
+.divider-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--sand-deep),transparent); }
+.divider-dot { font-size:20px; opacity:0.4; }
+
+/* FOOTER */
+.footer { text-align:center; padding:60px 20px 40px; margin-top:40px; }
+.footer-emoji { font-size:48px; margin-bottom:16px; }
+.footer-text { font-family:'Noto Serif SC',serif; font-size:22px; font-weight:600; margin-bottom:8px; }
+.footer-sub { font-size:14px; color:var(--stone); }
+.footer-note { margin-top:32px; font-size:11px; color:var(--stone); opacity:0.6; }
+
+/* ANIMATIONS */
+.fade-up { opacity:0; transform:translateY(30px); transition:all 0.7s cubic-bezier(0.16,1,0.3,1); }
+.fade-up.visible { opacity:1; transform:translateY(0); }
+
+/* NAV */
+.nav-float { position:fixed; right:16px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:10px; z-index:100; }
+.nav-dot { width:10px; height:10px; border-radius:50%; background:var(--stone); opacity:0.25; cursor:pointer; border:none; padding:0; transition:all 0.3s; }
+.nav-dot:hover,.nav-dot.active { opacity:1; background:var(--terracotta); transform:scale(1.4); }
+@media(max-width:900px){ .nav-float{display:none;} }
+@media(max-width:600px){
+  .weather-bar{flex-direction:column;align-items:flex-start;}
+  .fl-body{flex-direction:column;align-items:flex-start;}
+  .img-grid{grid-template-columns:repeat(3,1fr);}
+  .img-grid img{height:90px;}
+}
+
+
+  .spot-card { padding:16px 0; border-bottom:1px solid var(--sand); }
+  .spot-card:last-child { border-bottom:none; }
+  .spot-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; }
+  .spot-header strong { font-family:'Noto Serif SC',serif; font-size:16px; }
+  .spot-time { font-size:12px; color:var(--terracotta); font-weight:500; }
+  .spot-desc { font-size:13px; color:var(--stone); margin-bottom:10px; }
+  /* LIGHTBOX */
+  .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center; cursor:pointer; }
+  .lightbox.active { display:flex; }
+  .lightbox img { max-width:95vw; max-height:90vh; border-radius:12px; box-shadow:0 8px 40px rgba(0,0,0,0.5); }
+  .lightbox-close { position:absolute; top:20px; right:24px; color:#fff; font-size:32px; cursor:pointer; z-index:1001; opacity:0.7; }
+  .lightbox-close:hover { opacity:1; }
+  @media(max-width:600px){
+    .checklist-grid{grid-template-columns:1fr !important;}
+  }
+
+
+
+  .spot-card { padding:16px 0; border-bottom:1px solid var(--sand); }
+  .spot-card:last-child { border-bottom:none; }
+  .spot-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; }
+  .spot-header strong { font-family:'Noto Serif SC',serif; font-size:16px; }
+  .spot-time { font-size:12px; color:var(--terracotta); font-weight:500; }
+  .spot-desc { font-size:13px; color:var(--stone); margin-bottom:10px; }
+  /* LIGHTBOX */
+  .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center; cursor:pointer; }
+  .lightbox.active { display:flex; }
+  .lightbox img { max-width:95vw; max-height:90vh; border-radius:12px; box-shadow:0 8px 40px rgba(0,0,0,0.5); }
+  .lightbox-close { position:absolute; top:20px; right:24px; color:#fff; font-size:32px; cursor:pointer; z-index:1001; opacity:0.7; }
+  .lightbox-close:hover { opacity:1; }
+  @media(max-width:600px){
+    .checklist-grid{grid-template-columns:1fr !important;}
+  }
+
+
+
+  .spot-card { padding:16px 0; border-bottom:1px solid var(--sand); }
+  .spot-card:last-child { border-bottom:none; }
+  .spot-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; }
+  .spot-header strong { font-family:'Noto Serif SC',serif; font-size:16px; }
+  .spot-time { font-size:12px; color:var(--terracotta); font-weight:500; }
+  .spot-desc { font-size:13px; color:var(--stone); margin-bottom:10px; }
+  /* LIGHTBOX */
+  .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center; cursor:pointer; }
+  .lightbox.active { display:flex; }
+  .lightbox img { max-width:95vw; max-height:90vh; border-radius:12px; box-shadow:0 8px 40px rgba(0,0,0,0.5); }
+  .lightbox-close { position:absolute; top:20px; right:24px; color:#fff; font-size:32px; cursor:pointer; z-index:1001; opacity:0.7; }
+  .lightbox-close:hover { opacity:1; }
+  @media(max-width:600px){
+    .checklist-grid{grid-template-columns:1fr !important;}
+  }
+
+
+
+  .spot-card { padding:16px 0; border-bottom:1px solid var(--sand); }
+  .spot-card:last-child { border-bottom:none; }
+  .spot-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; }
+  .spot-header strong { font-family:'Noto Serif SC',serif; font-size:16px; }
+  .spot-time { font-size:12px; color:var(--terracotta); font-weight:500; }
+  .spot-desc { font-size:13px; color:var(--stone); margin-bottom:10px; }
+  /* LIGHTBOX */
+  .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center; cursor:pointer; }
+  .lightbox.active { display:flex; }
+  .lightbox img { max-width:95vw; max-height:90vh; border-radius:12px; box-shadow:0 8px 40px rgba(0,0,0,0.5); }
+  .lightbox-close { position:absolute; top:20px; right:24px; color:#fff; font-size:32px; cursor:pointer; z-index:1001; opacity:0.7; }
+  .lightbox-close:hover { opacity:1; }
+  @media(max-width:600px){
+    .checklist-grid{grid-template-columns:1fr !important;}
+  }
+
+
+
+  .spot-card { padding:16px 0; border-bottom:1px solid var(--sand); }
+  .spot-card:last-child { border-bottom:none; }
+  .spot-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; }
+  .spot-header strong { font-family:'Noto Serif SC',serif; font-size:16px; }
+  .spot-time { font-size:12px; color:var(--terracotta); font-weight:500; }
+  .spot-desc { font-size:13px; color:var(--stone); margin-bottom:10px; }
+  /* LIGHTBOX */
+  .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center; cursor:pointer; }
+  .lightbox.active { display:flex; }
+  .lightbox img { max-width:95vw; max-height:90vh; border-radius:12px; box-shadow:0 8px 40px rgba(0,0,0,0.5); }
+  .lightbox-close { position:absolute; top:20px; right:24px; color:#fff; font-size:32px; cursor:pointer; z-index:1001; opacity:0.7; }
+  .lightbox-close:hover { opacity:1; }
+  @media(max-width:600px){
+    .checklist-grid{grid-template-columns:1fr !important;}
+  }
+
+
+
+  .spot-card { padding:16px 0; border-bottom:1px solid var(--sand); }
+  .spot-card:last-child { border-bottom:none; }
+  .spot-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; }
+  .spot-header strong { font-family:'Noto Serif SC',serif; font-size:16px; }
+  .spot-time { font-size:12px; color:var(--terracotta); font-weight:500; }
+  .spot-desc { font-size:13px; color:var(--stone); margin-bottom:10px; }
+  /* LIGHTBOX */
+  .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center; cursor:pointer; }
+  .lightbox.active { display:flex; }
+  .lightbox img { max-width:95vw; max-height:90vh; border-radius:12px; box-shadow:0 8px 40px rgba(0,0,0,0.5); }
+  .lightbox-close { position:absolute; top:20px; right:24px; color:#fff; font-size:32px; cursor:pointer; z-index:1001; opacity:0.7; }
+  .lightbox-close:hover { opacity:1; }
+  @media(max-width:600px){
+    .checklist-grid{grid-template-columns:1fr !important;}
+  }
+
+
+
+  .spot-card { padding:16px 0; border-bottom:1px solid var(--sand); }
+  .spot-card:last-child { border-bottom:none; }
+  .spot-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; }
+  .spot-header strong { font-family:'Noto Serif SC',serif; font-size:16px; }
+  .spot-time { font-size:12px; color:var(--terracotta); font-weight:500; }
+  .spot-desc { font-size:13px; color:var(--stone); margin-bottom:10px; }
+  /* LIGHTBOX */
+  .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center; cursor:pointer; }
+  .lightbox.active { display:flex; }
+  .lightbox img { max-width:95vw; max-height:90vh; border-radius:12px; box-shadow:0 8px 40px rgba(0,0,0,0.5); }
+  .lightbox-close { position:absolute; top:20px; right:24px; color:#fff; font-size:32px; cursor:pointer; z-index:1001; opacity:0.7; }
+  .lightbox-close:hover { opacity:1; }
+  @media(max-width:600px){
+    .checklist-grid{grid-template-columns:1fr !important;}
+  }
+
+</style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">&times;</span>
+  <img id="lightbox-img" src="" alt="放大查看">
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✦ 今晚出发 · 2026.04.18 - 04.25</div>
+    <h1 class="hero-title">南疆 · 帕米尔高原</h1>
+    <p class="hero-subtitle">喀什古城 · 白沙湖 · 慕士塔格峰 · 盘龙古道 · 8日7晚</p>
+    <div class="hero-tags">
+      <span class="hero-tag">🚐 头等舱小团</span>
+      <span class="hero-tag">🎥 全程无人机</span>
+      <span class="hero-tag">📷 DJI Pocket 3</span>
+      <span class="hero-tag">🏨 塔县有氧房</span>
+      <span class="hero-tag">💃 维吾尔婚礼</span>
+      <span class="hero-tag">🕊️ 鸽子宴</span>
+      <span class="hero-tag">💍 秘密计划</span>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span></div>
+</section>
+
+<div class="container">
+
+<section class="day-section fade-up" id="flights">
+  <div class="card">
+    <div class="card-title">✈️ 去程航班</div>
+    <div class="flight-card dark"><span class="fl-icon">🌙</span><div class="fl-body">
+      <div class="fl-endpoint"><div class="fl-time">23:30</div><div class="fl-city">广州</div><div class="fl-label">白云T3</div></div>
+      <div class="fl-line"></div>
+      <div class="fl-endpoint"><div class="fl-time">01:55</div><div class="fl-city">西安</div><div class="fl-label">咸阳</div></div>
+      <span class="fl-badge night">🌙 MU2304 红眼航班</span>
+    </div></div>
+    <div class="fl-connector">⏳ 西安咸阳中转候机约 9 小时</div>
+    <div class="flight-card"><span class="fl-icon">🛫</span><div class="fl-body">
+      <div class="fl-endpoint"><div class="fl-time">10:50</div><div class="fl-city">西安</div><div class="fl-label">咸阳T5</div></div>
+      <div class="fl-line"></div>
+      <div class="fl-endpoint"><div class="fl-time">15:45</div><div class="fl-city">喀什</div><div class="fl-label">徕宁</div></div>
+      <span class="fl-badge ok">✅ GJ8153 已值机</span>
+    </div></div>
+  </div>
+</section>
+<div class="divider"><span class="divider-line"></span><span class="divider-dot">🗺️</span><span class="divider-line"></span></div>
+
+<section class="day-section fade-up" id="day1">
+  <div class="day-hero">
+    <div class="day-hero-bg" style="background:linear-gradient(135deg,#2C3440,#5B8FA8,#C4654A);"></div>
+    <div class="day-hero-content">
+      <span class="day-hero-num">D1</span>
+      <div class="day-hero-title">启程 · 广州→西安→喀什</div>
+      <div class="day-hero-date">4/18 周六</div>
+    </div>
+  </div>
+  <div class="weather-bar fade-up">
+    <span class="wb-icon">⛅</span>
+    <span class="wb-temp">9~26°C</span>
+    <span class="wb-desc">喀什多云，东北风微风</span>
+    <div class="wb-tags"><span class="wb-tag info">🏔 1,300m</span><span class="wb-tag good">适合出行</span></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🗺️ 今日行程</div>
+    <div class="card-subtitle">15:45落地 → VIP接机 → 入住古城附近酒店 → 自由活动</div>
+    <ul class="tip-list"><li data-icon="✈️">昨晚23:30 MU2304 广州→西安（红眼），今早10:50 GJ8153 西安→喀什</li><li data-icon="🛬">15:45 落地喀什徕宁机场，VIP专车接机送酒店</li><li data-icon="🏨">入住古城附近酒店（金美伦/丽呈别院等4钻）</li><li data-icon="🌆">16:30 艾提尕尔清真寺——中国最大清真寺之一，古城正对面（团队不去，今天先看）</li><li data-icon="🏛️">17:30 高台民居——600年维吾尔族土崖建筑群（团队不含，步行可达）</li><li data-icon="📋">办理边防证（前往塔县需要！团队安排）</li><li data-icon="🫖">19:00 百年老茶馆——吾斯塘博依路，药茶+烤包子+听老人弹琴</li><li data-icon="🌙">20:00 老城夜市——趁今晚先来！D2团队去的是汗巴扎，不同地方</li></ul>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">📷 景点与拍摄攻略</div>
+    <div class="card-subtitle">每个景点的拍照要点 · 点击图片可放大查看</div>
+    <div class="spot-card">
+      <div class="spot-header"><strong>艾提尕尔清真寺+高台民居</strong><span class="spot-time">16:30-18:00</span></div>
+      <div class="spot-desc">中国最大清真寺+600年土崖建筑群，团队不去今天先看</div>
+      <div class="img-grid"><img src="https://ak-d.tripcdn.com/images/0104k12000ndkg62q52F6_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://ak-d.tripcdn.com/images/0100512000ndkgk1zD302_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://ak-d.tripcdn.com/images/0100a12000ndkfz25BE72_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">艾提尕尔清真寺+高台民居 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">清真寺正门对称构图</li><li data-icon="📌">高台民居登顶俯拍古城全景</li><li data-icon="📌">门洞框架构图</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>跟随模式Citywalk，清真寺内注意静音拍摄</div>
+    </div>
+  </div>
+  
+  <div class="card fade-up">
+    <div class="card-title">👗 今日穿搭</div>
+    <div class="outfit-row"><div class="outfit-colors"><span class="outfit-dot" style="background:#6B6058;"></span><span class="outfit-dot" style="background:#A89888;"></span></div><div class="outfit-text">飞机上穿舒适休闲装。喀什白天暖(~26°C)，<strong>薄外套+长裤</strong>即可</div></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🍜 今日美食</div>
+    <div class="food-row"><span class="food-emoji">🫖</span><div class="food-info"><div class="food-name">百年老茶馆</div><div class="food-desc">药茶+烤包子·听老人弹琴·氛围感拉满</div></div></div><div class="food-row"><span class="food-emoji">🍗</span><div class="food-info"><div class="food-name">老城附近兰公羊</div><div class="food-desc">烧烤·餐标60/人</div></div></div><div class="food-row"><span class="food-emoji">🍢</span><div class="food-info"><div class="food-name">艾尼纯羊烤肉</div><div class="food-desc">烤鸽子+羊肉串·古城内</div></div></div><div class="food-row"><span class="food-emoji">🌙</span><div class="food-info"><div class="food-name">老城夜市</div><div class="food-desc">烤蛋+手工冰淇淋+石榴汁+各式烧烤</div></div></div>
+  </div>
+  
+  <div class="alert warn"><span class="alert-icon">💊</span>今天开始吃红景天！后天上3200m高原</div><div class="alert info"><span class="alert-icon">🪪</span>身份证随身带！确认边防证办理事宜</div><div class="alert info"><span class="alert-icon">🕐</span><strong>新疆作息比内地晚2小时：</strong>早餐8:30、午餐13:00-14:30、晚餐19:30-20:30。日落20:00-22:00（季节不同）。慢慢调整生物钟</div><div class="alert warn"><span class="alert-icon">📵</span><strong>新疆网络安全严格</strong>，不可登录境外网站/使用VPN。市区有武警特警巡逻，<strong>不要拍摄特警照片</strong></div>
+</section>
+<div class="divider"><span class="divider-line"></span><span class="divider-dot">🕌</span><span class="divider-line"></span></div>
+
+<section class="day-section fade-up" id="day2">
+  <div class="day-hero">
+    <div class="day-hero-bg" style="background:linear-gradient(135deg,#D4A843,#C4654A);"></div>
+    <div class="day-hero-content">
+      <span class="day-hero-num">D2</span>
+      <div class="day-hero-title">喀什古城 · Citywalk与旅拍</div>
+      <div class="day-hero-date">4/19 周日</div>
+    </div>
+  </div>
+  <div class="weather-bar fade-up">
+    <span class="wb-icon">🌧️</span>
+    <span class="wb-temp">5~24°C</span>
+    <span class="wb-desc">上午中雨→多云，东风→西南风3-4级</span>
+    <div class="wb-tags"><span class="wb-tag warn">☔ 上午带伞</span><span class="wb-tag good">☀️ 下午放晴</span></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🗺️ 今日行程</div>
+    <div class="card-subtitle">开城仪式→古城换装旅拍(含妆造+精修)→博物馆→汗巴扎逛吃 · 连住不挪窝</div>
+    <ul class="tip-list"><li data-icon="🍳">08:00 酒店早餐</li><li data-icon="🎭">10:30 喀什古城开城仪式——盛大表演！</li><li data-icon="📸">上午：换装旅拍（赠送！含妆造+30底片+6精修，拍摄2-3h）</li><li data-icon="🏛️">旅拍后：喀什博物馆（周日开放，了解南疆历史为帕米尔做知识铺垫）</li><li data-icon="🛍️">汗巴扎——逛吃奇葩美食（跟昨晚的老城夜市不同地方）</li><li data-icon="🛍️">傍晚：中西亚国际贸易市场（大巴扎）——比汗巴扎规模更大，可淘手工艺品</li><li data-icon="🏨">住喀什（连住不挪窝）</li></ul>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">📷 景点与拍摄攻略</div>
+    <div class="card-subtitle">每个景点的拍照要点 · 点击图片可放大查看</div>
+    <div class="spot-card">
+      <div class="spot-header"><strong>喀什古城·开城仪式+旅拍</strong><span class="spot-time">上午</span></div>
+      <div class="spot-desc">10:30盛大开城仪式+专业换装旅拍</div>
+      <div class="img-grid"><img src="https://pic.rmb.bdstatic.com/bjh/down/u5eJeptCoJxxG-MjC0-GhQ126f333cefc15decfac9e4ca762744ac.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://pic.rmb.bdstatic.com/bjh/other/aa999021c847d09c67eeca6cb50e5886.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://i0.hdslb.com/bfs/archive/41bf72858a47b3d7137d320b03a9ad23171f070a.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">喀什古城·开城仪式+旅拍 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">开城仪式人多抢前排</li><li data-icon="📌">旅拍有专业摄影师</li><li data-icon="📌">彩虹巷/蓝门廊/高台民居经典机位</li><li data-icon="📌">竖拍适合发小红书</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>开城仪式录全程Vlog。旅拍时同步录花絮。D-Log M + 4K/30fps</div>
+    </div><div class="spot-card">
+      <div class="spot-header"><strong>汗巴扎·古城逛吃</strong><span class="spot-time">下午</span></div>
+      <div class="spot-desc">奇葩美食+手工艺品</div>
+      <div class="img-grid"><img src="https://ak-d.tripcdn.com/images/0104k12000ndkg62q52F6_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://ak-d.tripcdn.com/images/0100512000ndkgk1zD302_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://ak-d.tripcdn.com/images/0100a12000ndkfz25BE72_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">汗巴扎·古城逛吃 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">美食特写+烟火气</li><li data-icon="📌">匠人手工艺过程抓拍</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>美食Vlog跟随模式走巴扎</div>
+    </div>
+  </div>
+  
+  <div class="card fade-up">
+    <div class="card-title">👗 今日穿搭</div>
+    <div class="outfit-row"><div class="outfit-colors"><span class="outfit-dot" style="background:#C4654A;"></span><span class="outfit-dot" style="background:#D4A843;"></span><span class="outfit-dot" style="background:#8B3A2A;"></span></div><div class="outfit-text"><strong>旅拍有专业妆造！</strong>自备干净底妆。暖色调最出片。上午下雨穿防水外套，下午换拍照装</div></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🍜 今日美食</div>
+    <div class="food-row"><span class="food-emoji">🥟</span><div class="food-info"><div class="food-name">心君餐厅</div><div class="food-desc">干煸炒面+薄皮包子</div></div></div><div class="food-row"><span class="food-emoji">🍰</span><div class="food-info"><div class="food-name">扎赫拉蛋糕店</div><div class="food-desc">网红·排队久·12点开门</div></div></div><div class="food-row"><span class="food-emoji">🥛</span><div class="food-info"><div class="food-name">正飞鲜奶</div><div class="food-desc">鲜奶/酸奶/奶酪</div></div></div><div class="food-row"><span class="food-emoji">🌙</span><div class="food-info"><div class="food-name">老城夜市</div><div class="food-desc">烤蛋+手工冰淇淋+石榴汁</div></div></div>
+  </div>
+  
+  <div class="alert info"><span class="alert-icon">⚡</span>今晚充满所有设备！明天上帕米尔高原。准备好：羽绒服/冲锋衣/墨镜/防晒霜/暖宝宝/葡萄糖</div><div class="alert warn"><span class="alert-icon">📵</span>明天沿途检查站多，检查站附近禁止拍照</div>
+</section>
+<div class="divider"><span class="divider-line"></span><span class="divider-dot">🌅</span><span class="divider-line"></span></div>
+
+<section class="day-section fade-up" id="day3">
+  <div class="day-hero">
+    <div class="day-hero-bg" style="background:linear-gradient(135deg,#5B8FA8,#FAFAF8,#A8D0DB);"></div>
+    <div class="day-hero-content">
+      <span class="day-hero-num">D3</span>
+      <div class="day-hero-title">高原美景 · 直上世界屋脊 💍</div>
+      <div class="day-hero-date">4/20 周一</div>
+    </div>
+  </div>
+  <div class="weather-bar fade-up">
+    <span class="wb-icon">⛅</span>
+    <span class="wb-temp">-4~13°C</span>
+    <span class="wb-desc">帕米尔多云，北风→西南风微风</span>
+    <div class="wb-tags"><span class="wb-tag warn">🥶 高原寒冷</span><span class="wb-tag info">🏔 1,300→3,200m</span><span class="wb-tag good">📷 适合拍摄</span></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🗺️ 今日行程</div>
+    <div class="card-subtitle">热馕体验→中巴友谊公路→白沙湖北岸(包场秘境)→木吉火山口→白沙湖南岸→喀湖(昆仑三雄)→巴铁集市→塔县</div>
+    <ul class="tip-list"><li data-icon="🚐">08:00 从喀什出发，沿中巴友谊公路一路攀升</li><li data-icon="🫓">途中维吾尔族热馕体验——探索馕的诞生</li><li data-icon="🏖️">白沙湖北岸（包场秘境！海拔3300m）</li><li data-icon="🚐">木吉边防公路→木吉湿地→木吉火山口</li><li data-icon="🏖️">白沙湖南岸——一半湖泊一半沙漠</li><li data-icon="🗻">喀拉库勒湖 + 昆仑三雄（慕士塔格峰/公格尔峰/公格尔九别峰）</li><li data-icon="🌙">巴铁集市——中国最西端跨国贸易Live</li><li data-icon="🏨">入住塔县5钻酒店（雪上皇冠/般蓝·有氧房）</li></ul>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">📷 景点与拍摄攻略</div>
+    <div class="card-subtitle">每个景点的拍照要点 · 点击图片可放大查看</div>
+    <div class="spot-card">
+      <div class="spot-header"><strong>白沙湖北岸(包场秘境)</strong><span class="spot-time">上午</span></div>
+      <div class="spot-desc">独享秘境！白沙+蓝水，帕米尔蓝宝石</div>
+      <div class="img-grid"><img src="https://q1.itc.cn/q_70/images01/20241129/78106efb183348f7ac1bcb2d334c1226.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://q3.itc.cn/q_70/images01/20241129/4e1c806f43ae475abf6fda7057c22708.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://n.sinaimg.cn/sinakd20115/779/w2048h2731/20241031/e785-53a722261d0549ea489afaed8aa8910c.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">白沙湖北岸(包场秘境) (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">蹲低水面拍倒影</li><li data-icon="📌">白沙+蓝水极简大片</li><li data-icon="📌">人站画面1/3留出雪山</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>全景模式扫拍沙水弧线。2倍变焦拍雪峰纹理</div>
+    </div><div class="spot-card">
+      <div class="spot-header"><strong>木吉火山口</strong><span class="spot-time">上午~中午</span></div>
+      <div class="spot-desc">高原火山地貌，荒凉壮美</div>
+      <div class="img-grid"><img src="https://q0.itc.cn/images01/20250606/8d4c78eb3f8143ffa843a126a2046a19.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://q9.itc.cn/images01/20250606/0cd93932a5d044b8b7c890db40e29055.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://q2.itc.cn/images01/20250606/6250bcae737b4e9da641e979faeb6149.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">木吉火山口 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">环形地貌用广角</li><li data-icon="📌">荒凉感人像：人小景大</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>广角4K全景</div>
+    </div><div class="spot-card">
+      <div class="spot-header"><strong>喀拉库勒湖·昆仑三雄</strong><span class="spot-time">下午</span></div>
+      <div class="spot-desc">慕士塔格峰7546m雪山倒影</div>
+      <div class="img-grid"><img src="https://vd3.bdstatic.com/mda-rgq1t1yxirr1hpj8/1753406170/mda-rgq1t1yxirr1hpj800000000.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://q3.itc.cn/images01/20250611/fad5440240c443c4aa7e43e5f5f95d00.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://vd3.bdstatic.com/mda-rh44xnx0iy0rje0g/1754364541/mda-rh44xnx0iy0rje0g00000000.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">喀拉库勒湖·昆仑三雄 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">等风停拍雪山倒影！</li><li data-icon="📌">前景石头+湖水+雪山三层构图</li><li data-icon="📌">与湖畔牦牛合影</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>手动对焦锁雪山，D-Log M/4K/ISO≤200</div>
+    </div>
+  </div>
+  <div class="proposal-card fade-up">
+    <div class="secret-badge">🔒 秘密计划 · 仅自己可见</div>
+    <div class="card-title">💍 求婚计划 · 三个心动瞬间，见机行事</div>
+    <p>不提前锁定地点——<strong>观察她在哪个场景最投入、最开心、最放松，就在那里出手。</strong>头纱和戒指D3、D4全程带身上，Pocket 3到了对的地方先架延时。</p>
+    <p>🎭 <strong>i人友好设计：</strong>三个候选都是人少私密的场景，不需要人群围观。自然而然地发生，才最动人。</p>
+    <div style="margin:20px 0 12px;font-weight:600;color:var(--gold-light);">📋 仪式流程</div>
+    <ul class="proposal-timeline"><li><strong>D3上午 · 白沙湖北岸</strong> 🔵 <strong>触发信号：</strong>她被蓝湖+雪山震撼到说不出话、想一直待着不走<br>🌡️ 约8°C偏冷，但「包场秘境」几乎无人<br>📸 白沙+蓝湖+雪山，蓝宝石与湖水同色<br>⚠️ 风可能大，头纱会飘得很厉害（反而更出片）</li><li><strong>D4下午 · 班迪尔蓝湖</strong> 💎 <strong>触发信号：</strong>她对着蓝湖发呆、说「太美了」、主动要拍照<br>🌡️ 约10°C，无信号无公厕，世外桃源般私密<br>📸 「蓝宝石遇见蓝湖」——颜色完美呼应，故事感最强<br>💡 这是三个候选中<strong>最有记忆点</strong>的场景</li><li><strong>D4傍晚 · 金草滩日落</strong> 🌅 <strong>触发信号：</strong>她在夕阳下放松下来、挽着你散步、享受安静<br>🌡️ 约12°C最舒适，从酒店步行10分钟<br>📸 金色暖光+雪山+草滩，蓝宝石在暖光下最闪<br>✅ 三个中<strong>最舒适最稳妥</strong>的兜底选择</li></ul>
+    <div style="margin:20px 0 12px;font-weight:600;color:var(--gold-light);">🎒 提前准备</div>
+    <ul class="check-list" style="color:rgba(255,255,255,0.8);"><li><span class="check-box" onclick="toggleCheck(this)"></span>头纱（D3早上出发就放包里，D3+D4全程带着）</li><li><span class="check-box" onclick="toggleCheck(this)"></span>蓝宝石戒指（内侧口袋，D3+D4全程带着）</li><li><span class="check-box" onclick="toggleCheck(this)"></span>Pocket 3 + 三脚架（到了对的地方先架延时，假装拍风景）</li><li><span class="check-box" onclick="toggleCheck(this)"></span>手机充满电</li><li><span class="check-box" onclick="toggleCheck(this)"></span>围巾/披肩（拍照+保暖双用）</li></ul>
+    <div style="margin:20px 0 12px;font-weight:600;color:var(--gold-light);">📹 Pocket 3 方案</div>
+    <p>🎬 <strong>到了觉得对的地方：</strong><br>① 先说「这里太美了我架个延时」，Pocket 3三脚架面朝最美方向，间隔2秒<br>② 求婚后切ActiveTrack跟拍，拍两人走动+头纱飘动<br>③ 参数统一：D-Log M / 4K 30fps / WB 4500K / ISO≤200<br>④ 蓝宝石特写：求婚后用Pocket 3微距模式拍戒指（蓝湖边→蓝色背景；金草滩→金色背景）<br><br>💍 <strong>求婚流程（正确顺序）：</strong><br>① 到位置 → Pocket 3先架好延时（假装拍风景）<br>② <strong>单膝跪地</strong>，拿出蓝宝石戒指<br>③ 看着她说想说的话（不用背台词，说心里话就好）<br>④ 她说Yes → 帮她戴到<strong>左手无名指</strong>上<br>⑤ 站起来拥抱<br>⑥ <strong>然后再帮她戴头纱</strong>——头纱是求婚成功后的「仪式感升级」<br>⑦ Pocket 3切跟拍模式，一起走一走，拍头纱飘动的画面</p>
+    <div class="alert" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);margin-top:16px;">
+      <span class="alert-icon">💡</span><span style="color:rgba(255,255,255,0.8);">备选：如果D3+D4都没找到完美时机，<strong>D5托格伦夏日出</strong>是最后的机会（5°C偏冷但日照金山绝美）。不过大概率D3或D4就会遇到那个对的瞬间。<br><br>⚠️ <strong>注意事项：</strong><br>• 戒指戴<strong>左手</strong>无名指（不是右手！）<br>• 高原干燥手指可能变细，戒指提前试好松紧<br>• 单膝跪地时注意地面（高原碎石多，可以跪在围巾上）</span>
+    </div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">👗 今日穿搭</div>
+    <div class="outfit-row"><div class="outfit-colors"><span class="outfit-dot" style="background:#E03030;"></span><span class="outfit-dot" style="background:#FAFAF8;"></span><span class="outfit-dot" style="background:#E89030;"></span></div><div class="outfit-text"><strong>温差最大！</strong>26°C→-4°C。洋葱全上。<strong>红色外套拍照最出片</strong>。必戴墨镜+SPF50+</div></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🍜 今日美食</div>
+    <div class="food-row"><span class="food-emoji">🫓</span><div class="food-info"><div class="food-name">热馕体验</div><div class="food-desc">团队安排·亲手体验</div></div></div><div class="food-row"><span class="food-emoji">🍽️</span><div class="food-info"><div class="food-name">爱帕餐厅/村庄小餐馆</div><div class="food-desc">白沙湖附近·物价高·可备自热锅</div></div></div><div class="food-row"><span class="food-emoji">🥘</span><div class="food-info"><div class="food-name">冰山上的来客</div><div class="food-desc">塔县·牦牛火锅·边吃边看塔吉克歌舞</div></div></div>
+  </div>
+  
+  <div class="alert danger"><span class="alert-icon">🏔️</span><strong>高反预防！</strong>1300m→3200m。不要跑跳、多喝热水。到塔县<strong>当晚不洗澡</strong>。葡萄糖随身喝</div><div class="alert warn"><span class="alert-icon">📵</span>检查站禁止拍照！</div><div class="alert info"><span class="alert-icon">🚐</span><strong>喀什到塔县300km但全程限速40km/h</strong>，车程很长约8小时。路上安检多处，刷身份证配合检查</div><div class="alert info"><span class="alert-icon">🏨</span>塔县酒店提供<strong>免费氧气袋+有氧房</strong>，到了先吸氧休息</div><div class="alert info"><span class="alert-icon">💍</span><strong>今天开始带好头纱+戒指！</strong>白沙湖北岸是第一个候选时机——观察她的反应</div>
+</section>
+<div class="divider"><span class="divider-line"></span><span class="divider-dot">🏔️</span><span class="divider-line"></span></div>
+
+<section class="day-section fade-up" id="day4">
+  <div class="day-hero">
+    <div class="day-hero-bg" style="background:linear-gradient(135deg,#8B8578,#6B6058,#3D4A58);"></div>
+    <div class="day-hero-content">
+      <span class="day-hero-num">D4</span>
+      <div class="day-hero-title">百转千回 · 国门与盘龙古道 💍</div>
+      <div class="day-hero-date">4/21 周二</div>
+    </div>
+  </div>
+  <div class="weather-bar fade-up">
+    <span class="wb-icon">⛅</span>
+    <span class="wb-temp">2~16°C</span>
+    <span class="wb-desc">多云，北风→西风微风</span>
+    <div class="wb-tags"><span class="wb-tag warn">🥶 山顶极冷</span><span class="wb-tag info">🏔 最高4,733m</span><span class="wb-tag good">📷 多云出片</span></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🗺️ 今日行程</div>
+    <div class="card-subtitle">红其拉甫国门(4733m)→瓦罕走廊→盘龙古道(无人机)→班迪尔蓝湖→塔吉克家访</div>
+    <ul class="tip-list"><li data-icon="🚐">08:00 从塔县出发前往红其拉甫</li><li data-icon="🇨🇳">红其拉甫国门（海拔4733m）——祖国海拔最高国门</li><li data-icon="🏔️">瓦罕走廊——三国交接，古丝绸之路通道</li><li data-icon="🐉">盘龙古道——600弯蜿蜒4100m山脊，<strong>含无人机航拍!</strong></li><li data-icon="📸">打卡「今日走过所有弯路，从此人生盡是坦途」</li><li data-icon="💎">班迪尔蓝湖——峡谷中的蓝宝石</li><li data-icon="👁️">帕米尔之眼打卡</li><li data-icon="💃">塔吉克家访——60分钟高质量+换装体验</li><li data-icon="🏨">返回塔县酒店（连住第二晚）</li></ul>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">📷 景点与拍摄攻略</div>
+    <div class="card-subtitle">每个景点的拍照要点 · 点击图片可放大查看</div>
+    <div class="spot-card">
+      <div class="spot-header"><strong>红其拉甫国门</strong><span class="spot-time">上午</span></div>
+      <div class="spot-desc">海拔4733m，中巴边境，祖国最高国门</div>
+      <div class="img-grid"><img src="https://pic.rmb.bdstatic.com/bjh/bb815c22f70/241023/67bb08726618d4f300f78e8d5b567f20.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://q5.itc.cn/q_70/images03/20250320/ea1462e4bbec4e738898cf767cc57c1a.png" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://q5.itc.cn/q_70/images03/20250320/ea1462e4bbec4e738898cf767cc57c1a.png" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">红其拉甫国门 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">国门+国旗合影</li><li data-icon="📌">穿鲜艳衣服</li><li data-icon="📌">注意：停留≤30分钟！</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>快拍不久留！4733m海拔</div>
+    </div><div class="spot-card">
+      <div class="spot-header"><strong>盘龙古道(含无人机航拍)</strong><span class="spot-time">下午</span></div>
+      <div class="spot-desc">600弯·4100m·含20分钟航拍+5分钟视频</div>
+      <div class="img-grid"><img src="https://n.sinaimg.cn/spider20251017/271/w600h1271/20251017/5280-ca0298cb46a32e0de5033a36c3f2d55a.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://i2.hdslb.com/bfs/archive/d8faff80b8f200d550c9da68ee00bf7e3fc8e392.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://pic.rmb.bdstatic.com/bjh/250520/beautify/287ea24f84eb15a3c7eb1e68480306b0.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">盘龙古道(含无人机航拍) (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">观景台俯拍「龙脊」</li><li data-icon="📌">穿红色站弯道上！航拍才看得到</li><li data-icon="📌">S形引导线构图</li><li data-icon="📌">打卡牌必拍</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>车内全程4K录像。下车拍延时弯道车流。<strong>D-Log M+1/60s+ISO≤400</strong></div>
+    </div><div class="spot-card">
+      <div class="spot-header"><strong>班迪尔蓝湖</strong><span class="spot-time">下午</span></div>
+      <div class="spot-desc">峡谷中的蓝宝石，蓝到不真实</div>
+      <div class="img-grid"><img src="https://pic.rmb.bdstatic.com/bjh/250612/dump/ca18704206051128f5252d633c9910b5.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://i0.hdslb.com/bfs/archive/caf92c17ad80ac6c018268d43e807e0d9f50b477.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://pic.rmb.bdstatic.com/bjh/bb9cc583f0a/250821/a32c4b007a31771dae063aee50753bd5.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">班迪尔蓝湖 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">蓝湖+灰褐山体冷调对比</li><li data-icon="📌">桥+雪山+蓝湖三合一</li><li data-icon="📌">附近无信号无公厕</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>手动对焦+慢动作拍水面</div>
+    </div>
+  </div>
+  <div class="proposal-card fade-up">
+    <div class="secret-badge">🔒 秘密计划 · 仅自己可见</div>
+    <div class="card-title">💍 求婚计划 · 三个心动瞬间，见机行事</div>
+    <p>不提前锁定地点——<strong>观察她在哪个场景最投入、最开心、最放松，就在那里出手。</strong>头纱和戒指D3、D4全程带身上，Pocket 3到了对的地方先架延时。</p>
+    <p>🎭 <strong>i人友好设计：</strong>三个候选都是人少私密的场景，不需要人群围观。自然而然地发生，才最动人。</p>
+    <div style="margin:20px 0 12px;font-weight:600;color:var(--gold-light);">📋 仪式流程</div>
+    <ul class="proposal-timeline"><li><strong>D3上午 · 白沙湖北岸</strong> 🔵 <strong>触发信号：</strong>她被蓝湖+雪山震撼到说不出话、想一直待着不走<br>🌡️ 约8°C偏冷，但「包场秘境」几乎无人<br>📸 白沙+蓝湖+雪山，蓝宝石与湖水同色<br>⚠️ 风可能大，头纱会飘得很厉害（反而更出片）</li><li><strong>D4下午 · 班迪尔蓝湖</strong> 💎 <strong>触发信号：</strong>她对着蓝湖发呆、说「太美了」、主动要拍照<br>🌡️ 约10°C，无信号无公厕，世外桃源般私密<br>📸 「蓝宝石遇见蓝湖」——颜色完美呼应，故事感最强<br>💡 这是三个候选中<strong>最有记忆点</strong>的场景</li><li><strong>D4傍晚 · 金草滩日落</strong> 🌅 <strong>触发信号：</strong>她在夕阳下放松下来、挽着你散步、享受安静<br>🌡️ 约12°C最舒适，从酒店步行10分钟<br>📸 金色暖光+雪山+草滩，蓝宝石在暖光下最闪<br>✅ 三个中<strong>最舒适最稳妥</strong>的兜底选择</li></ul>
+    <div style="margin:20px 0 12px;font-weight:600;color:var(--gold-light);">🎒 提前准备</div>
+    <ul class="check-list" style="color:rgba(255,255,255,0.8);"><li><span class="check-box" onclick="toggleCheck(this)"></span>头纱（D3早上出发就放包里，D3+D4全程带着）</li><li><span class="check-box" onclick="toggleCheck(this)"></span>蓝宝石戒指（内侧口袋，D3+D4全程带着）</li><li><span class="check-box" onclick="toggleCheck(this)"></span>Pocket 3 + 三脚架（到了对的地方先架延时，假装拍风景）</li><li><span class="check-box" onclick="toggleCheck(this)"></span>手机充满电</li><li><span class="check-box" onclick="toggleCheck(this)"></span>围巾/披肩（拍照+保暖双用）</li></ul>
+    <div style="margin:20px 0 12px;font-weight:600;color:var(--gold-light);">📹 Pocket 3 方案</div>
+    <p>🎬 <strong>到了觉得对的地方：</strong><br>① 先说「这里太美了我架个延时」，Pocket 3三脚架面朝最美方向，间隔2秒<br>② 求婚后切ActiveTrack跟拍，拍两人走动+头纱飘动<br>③ 参数统一：D-Log M / 4K 30fps / WB 4500K / ISO≤200<br>④ 蓝宝石特写：求婚后用Pocket 3微距模式拍戒指（蓝湖边→蓝色背景；金草滩→金色背景）<br><br>💍 <strong>求婚流程（正确顺序）：</strong><br>① 到位置 → Pocket 3先架好延时（假装拍风景）<br>② <strong>单膝跪地</strong>，拿出蓝宝石戒指<br>③ 看着她说想说的话（不用背台词，说心里话就好）<br>④ 她说Yes → 帮她戴到<strong>左手无名指</strong>上<br>⑤ 站起来拥抱<br>⑥ <strong>然后再帮她戴头纱</strong>——头纱是求婚成功后的「仪式感升级」<br>⑦ Pocket 3切跟拍模式，一起走一走，拍头纱飘动的画面</p>
+    <div class="alert" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);margin-top:16px;">
+      <span class="alert-icon">💡</span><span style="color:rgba(255,255,255,0.8);">备选：如果D3+D4都没找到完美时机，<strong>D5托格伦夏日出</strong>是最后的机会（5°C偏冷但日照金山绝美）。不过大概率D3或D4就会遇到那个对的瞬间。<br><br>⚠️ <strong>注意事项：</strong><br>• 戒指戴<strong>左手</strong>无名指（不是右手！）<br>• 高原干燥手指可能变细，戒指提前试好松紧<br>• 单膝跪地时注意地面（高原碎石多，可以跪在围巾上）</span>
+    </div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">👗 今日穿搭</div>
+    <div class="outfit-row"><div class="outfit-colors"><span class="outfit-dot" style="background:#E03030;"></span><span class="outfit-dot" style="background:#FF6600;"></span></div><div class="outfit-text"><strong>红色/橙色必穿！</strong>航拍才看得到。全套保暖，红其拉甫4733m体感可达-10°C</div></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🍜 今日美食</div>
+    <div class="food-row"><span class="food-emoji">🥘</span><div class="food-info"><div class="food-name">途中简餐/自备干粮</div><div class="food-desc">补给点少</div></div></div><div class="food-row"><span class="food-emoji">🍲</span><div class="food-info"><div class="food-name">塔县晚餐</div><div class="food-desc">牦牛火锅/家访餐</div></div></div>
+  </div>
+  
+  <div class="alert danger"><span class="alert-icon">🏔️</span><strong>今天最高4733m！</strong>红其拉甫停留≤30分钟。葡萄糖必带</div><div class="alert info"><span class="alert-icon">💍</span>今晚回塔县后去金草滩！<strong>20:00出发，20:15-20:30求婚最佳时刻</strong>。记得带好头纱+戒指+Pocket 3+三脚架</div>
+</section>
+<div class="divider"><span class="divider-line"></span><span class="divider-dot">🐉</span><span class="divider-line"></span></div>
+
+<section class="day-section fade-up" id="day5">
+  <div class="day-hero">
+    <div class="day-hero-bg" style="background:linear-gradient(135deg,#D4857A,#D4A843,#9B8EC4);"></div>
+    <div class="day-hero-content">
+      <span class="day-hero-num">D5</span>
+      <div class="day-hero-title">日出与冰川 · 告别帕米尔</div>
+      <div class="day-hero-date">4/22 周三</div>
+    </div>
+  </div>
+  <div class="weather-bar fade-up">
+    <span class="wb-icon">⛅</span>
+    <span class="wb-temp">5~19°C</span>
+    <span class="wb-desc">多云，8天中塔县天气最好的一天！</span>
+    <div class="wb-tags"><span class="wb-tag good">✨ 最佳天气</span><span class="wb-tag good">🌅 绝佳日出</span><span class="wb-tag info">🏔 3,200→1,300m</span></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🗺️ 今日行程</div>
+    <div class="card-subtitle">托格伦夏村日出→塔合曼湿地→树洞公路→慕士塔格冰川公园→奥依塔克红山谷烧烤→喀什</div>
+    <ul class="tip-list"><li data-icon="🌅">06:30 托格伦夏村日出！日照金山 💍</li><li data-icon="🍳">08:00 酒店早餐</li><li data-icon="🚐">08:30 出发返程，沿途风景不同于来时</li><li data-icon="🌿">塔合曼湿地——九曲十八弯+雪山群</li><li data-icon="🌳">树洞公路——穿梭阳光闪烁如童话</li><li data-icon="🧊">慕士塔格冰川公园——近距离接触冰川</li><li data-icon="🏜️">奥依塔克红山谷——红色峡谷+户外烧烤</li><li data-icon="🚐">一路下坡回到喀什</li><li data-icon="🏨">入住喀什酒店</li></ul>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">📷 景点与拍摄攻略</div>
+    <div class="card-subtitle">每个景点的拍照要点 · 点击图片可放大查看</div>
+    <div class="spot-card">
+      <div class="spot-header"><strong>托格伦夏村日出 💍</strong><span class="spot-time">06:30 日出</span></div>
+      <div class="spot-desc">雪山从暗蓝→粉红→金色，绝美日出</div>
+      <div class="img-grid"><img src="https://photo.tuchong.com/15992624/f/926686218.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://photo.tuchong.com/15992624/f/695671721.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://photo.tuchong.com/15992624/f/1008999468.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">托格伦夏村日出 💍 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">提前选好机位</li><li data-icon="📌">雪山颜色变化连续拍</li><li data-icon="📌">逆光人像剪影+金色雪山</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong><strong>延时必拍！</strong>05:50架好三脚架，间隔2秒拍到07:30</div>
+    </div><div class="spot-card">
+      <div class="spot-header"><strong>塔合曼湿地·树洞公路</strong><span class="spot-time">上午</span></div>
+      <div class="spot-desc">九曲十八弯+树洞光影如童话</div>
+      <div class="img-grid"><img src="https://i2.hdslb.com/bfs/archive/35c33d0a908dfb9d587ee6308e3392d8cf9c28b4.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://pic.rmb.bdstatic.com/bjh/bc1936ced8c/251028/6bb26e1cbbcbb1affd11d27022d267e4.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://b0.bdstatic.com/ugc/userhome_banner/j1Xh8pYKwUR2XbvjjTnxxQ5e1a2707040a262e411c4c3ce893b636.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">塔合曼湿地·树洞公路 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">观景台俯拍弯曲河流</li><li data-icon="📌">树洞公路穿越感</li><li data-icon="📌">玛尼堆做前景</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>树洞公路车内延时！光影一闪一闪很梦幻</div>
+    </div><div class="spot-card">
+      <div class="spot-header"><strong>慕士塔格冰川公园</strong><span class="spot-time">中午</span></div>
+      <div class="spot-desc">近距离接触冰川</div>
+      <div class="img-grid"><img src="https://vd3.bdstatic.com/mda-rgq1t1yxirr1hpj8/1753406170/mda-rgq1t1yxirr1hpj800000000.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://q3.itc.cn/images01/20250611/fad5440240c443c4aa7e43e5f5f95d00.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://vd3.bdstatic.com/mda-rh44xnx0iy0rje0g/1754364541/mda-rh44xnx0iy0rje0g00000000.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">慕士塔格冰川公园 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">冰川纹理特写</li><li data-icon="📌">人与冰川对比拍出壮观</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>4K近景拍冰川细节，广角拍全景</div>
+    </div><div class="spot-card">
+      <div class="spot-header"><strong>奥依塔克红山谷</strong><span class="spot-time">下午</span></div>
+      <div class="spot-desc">红色峡谷+户外烧烤</div>
+      <div class="img-grid"><img src="https://b0.bdstatic.com/c3bcd00554998bfebf2eeac6bb729aad.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://b0.bdstatic.com/c3bcd00554998bfebf2eeac6bb729aad.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://b0.bdstatic.com/c3bcd00554998bfebf2eeac6bb729aad.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">奥依塔克红山谷 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">红岩壁+蓝天强对比</li><li data-icon="📌">峡谷口光线射入时最美</li><li data-icon="📌">烧烤场景烟火感</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>D-Log M拍红色岩壁质感</div>
+    </div>
+  </div>
+  
+  <div class="card fade-up">
+    <div class="card-title">👗 今日穿搭</div>
+    <div class="outfit-row"><div class="outfit-colors"><span class="outfit-dot" style="background:#FAFAF8;"></span><span class="outfit-dot" style="background:#E8D0A0;"></span><span class="outfit-dot" style="background:#C4654A;"></span></div><div class="outfit-text"><strong>日出穿搭：</strong>清晨5°C穿羽绒，求婚时披围巾。下午到喀什换轻便装</div></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🍜 今日美食</div>
+    <div class="food-row"><span class="food-emoji">🍳</span><div class="food-info"><div class="food-name">酒店早餐</div><div class="food-desc">塔县</div></div></div><div class="food-row"><span class="food-emoji">🍖</span><div class="food-info"><div class="food-name">红山谷烧烤</div><div class="food-desc">户外BBQ·行程安排</div></div></div>
+  </div>
+  
+  <div class="alert danger"><span class="alert-icon">🌅</span><strong>不要错过日出！</strong>闹钟06:00！这是整趟旅行最美的光线</div><div class="alert info"><span class="alert-icon">📱</span>树洞公路手机信号弱</div>
+</section>
+<div class="divider"><span class="divider-line"></span><span class="divider-dot">💍</span><span class="divider-line"></span></div>
+
+<section class="day-section fade-up" id="day6">
+  <div class="day-hero">
+    <div class="day-hero-bg" style="background:linear-gradient(135deg,#C4654A,#D4A843,#8B8578);"></div>
+    <div class="day-hero-content">
+      <span class="day-hero-num">D6</span>
+      <div class="day-hero-title">古城开城 · 木卡姆与鸽子宴</div>
+      <div class="day-hero-date">4/23 周四</div>
+    </div>
+  </div>
+  <div class="weather-bar fade-up">
+    <span class="wb-icon">🌥️</span>
+    <span class="wb-temp">13~27°C</span>
+    <span class="wb-desc">喀什多云转阴，温暖</span>
+    <div class="wb-tags"><span class="wb-tag good">☀️ 温暖舒适</span><span class="wb-tag info">🎭 文化体验日</span></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🗺️ 今日行程</div>
+    <div class="card-subtitle">开城仪式→换装旅拍→12木卡姆演出→莎车老茶馆→鸽子宴→莎车老夜市</div>
+    <ul class="tip-list"><li data-icon="🍳">08:00 酒店早餐</li><li data-icon="🎭">10:30 喀什古城开城仪式</li><li data-icon="📸">换装旅拍（如D2未安排则今天补）</li><li data-icon="🎵">12木卡姆演出——世界非物质文化遗产</li><li data-icon="🚐">前往莎车</li><li data-icon="🫖">莎车老茶馆——一元百年维茶文化</li><li data-icon="🕊️">莎车鸽子宴——塔吉克族最高待客礼遇</li><li data-icon="🌙">莎车老夜市——草根舞台+奇葩美食</li><li data-icon="🏨">住莎车</li></ul>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">📷 景点与拍摄攻略</div>
+    <div class="card-subtitle">每个景点的拍照要点 · 点击图片可放大查看</div>
+    <div class="spot-card">
+      <div class="spot-header"><strong>十二木卡姆演出</strong><span class="spot-time">上午</span></div>
+      <div class="spot-desc">世界非物质文化遗产，维吾尔族音乐史诗</div>
+      <div class="img-grid"><img src="https://pic.rmb.bdstatic.com/bjh/down/u5eJeptCoJxxG-MjC0-GhQ126f333cefc15decfac9e4ca762744ac.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://pic.rmb.bdstatic.com/bjh/other/aa999021c847d09c67eeca6cb50e5886.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://i0.hdslb.com/bfs/archive/41bf72858a47b3d7137d320b03a9ad23171f070a.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">十二木卡姆演出 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">表演全程录像</li><li data-icon="📌">抓拍乐器特写</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>跟随模式录全程。注意收音，Pocket 3内置麦克风效果不错</div>
+    </div><div class="spot-card">
+      <div class="spot-header"><strong>莎车老茶馆·鸽子宴</strong><span class="spot-time">下午</span></div>
+      <div class="spot-desc">百年维茶+塔吉克最高礼遇</div>
+      <div class="img-grid"><img src="https://ak-d.tripcdn.com/images/0104k12000ndkg62q52F6_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://ak-d.tripcdn.com/images/0100512000ndkgk1zD302_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://ak-d.tripcdn.com/images/0100a12000ndkfz25BE72_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">莎车老茶馆·鸽子宴 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">茶馆光影很出片</li><li data-icon="📌">鸽子宴俯拍45°角</li><li data-icon="📌">带入环境背景</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>老茶馆暗光用手动ISO≤800</div>
+    </div><div class="spot-card">
+      <div class="spot-header"><strong>莎车老夜市</strong><span class="spot-time">晚上</span></div>
+      <div class="spot-desc">草根舞台跳麦西来甫+奇葩美食</div>
+      <div class="img-grid"><img src="https://pic.rmb.bdstatic.com/bjh/down/t-OonwA-N2CBF0BJ0WZ6lg0bc6c43fbdd82211acea91b301cfd48e.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://wx2.sinaimg.cn/mw690/53a969bely1hupmfxfcjfj20hf0cy7de.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://ww3.sinaimg.cn/mw690/006wEKM9ly1hs2z3jg2kxj30u01404fm.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">莎车老夜市 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">连拍抓舞蹈瞬间</li><li data-icon="📌">烟火气美食特写</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>ActiveTrack跟随拍舞蹈</div>
+    </div>
+  </div>
+  
+  <div class="card fade-up">
+    <div class="card-title">👗 今日穿搭</div>
+    <div class="outfit-row"><div class="outfit-colors"><span class="outfit-dot" style="background:#C4654A;"></span><span class="outfit-dot" style="background:#D4A843;"></span></div><div class="outfit-text">温暖舒适(~27°C)。暖色调休闲装，融入当地氛围</div></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🍜 今日美食</div>
+    <div class="food-row"><span class="food-emoji">🫖</span><div class="food-info"><div class="food-name">莎车老茶馆</div><div class="food-desc">一元百年维茶·体验当地生活</div></div></div><div class="food-row"><span class="food-emoji">🕊️</span><div class="food-info"><div class="food-name">鸽子宴</div><div class="food-desc">塔吉克特色·炖鸽汤/烤鸽子</div></div></div><div class="food-row"><span class="food-emoji">🌙</span><div class="food-info"><div class="food-name">莎车老夜市</div><div class="food-desc">奇葩美食集合地</div></div></div>
+  </div>
+  
+  <div class="alert info"><span class="alert-icon">🎵</span>12木卡姆是联合国非遗，认真欣赏！</div><div class="alert info"><span class="alert-icon">💃</span>夜市草根舞台——融入跳舞更有趣</div>
+</section>
+<div class="divider"><span class="divider-line"></span><span class="divider-dot">🏜️</span><span class="divider-line"></span></div>
+
+<section class="day-section fade-up" id="day7">
+  <div class="day-hero">
+    <div class="day-hero-bg" style="background:linear-gradient(135deg,#D4A843,#C4654A,#8B8578);"></div>
+    <div class="day-hero-content">
+      <span class="day-hero-num">D7</span>
+      <div class="day-hero-title">大漠孤烟 · 维吾尔婚礼</div>
+      <div class="day-hero-date">4/24 周五</div>
+    </div>
+  </div>
+  <div class="weather-bar fade-up">
+    <span class="wb-icon">⛅</span>
+    <span class="wb-temp">13~26°C</span>
+    <span class="wb-desc">多云，微风舒适</span>
+    <div class="wb-tags"><span class="wb-tag info">🏜️ 沙漠体验</span><span class="wb-tag good">💃 婚礼之夜</span></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🗺️ 今日行程</div>
+    <div class="card-subtitle">疆式美学早餐→N39沙漠探险→喀什→参加维吾尔族婚礼</div>
+    <ul class="tip-list"><li data-icon="🍳">08:00 疆式美学早餐——维吾尔极繁多巴胺美学装修</li><li data-icon="🚐">出发前往N39沙漠</li><li data-icon="🏜️">N39沙漠探险基地——塔克拉玛干沙漠深入体验</li><li data-icon="🚐">返回喀什</li><li data-icon="💃">晚上参加维吾尔族婚礼——歌舞欢庆</li><li data-icon="🌙">婚礼后：古城深巷夜走——不走旅拍路线，随意钻巷子，夜晚古城比白天更有味道</li><li data-icon="🏨">住喀什</li></ul>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">📷 景点与拍摄攻略</div>
+    <div class="card-subtitle">每个景点的拍照要点 · 点击图片可放大查看</div>
+    <div class="spot-card">
+      <div class="spot-header"><strong>疆式美学早餐</strong><span class="spot-time">08:00</span></div>
+      <div class="spot-desc">极繁多巴胺装修，吃漂亮饭</div>
+      <div class="img-grid"><img src="https://ak-d.tripcdn.com/images/0104k12000ndkg62q52F6_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://ak-d.tripcdn.com/images/0100512000ndkgk1zD302_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://ak-d.tripcdn.com/images/0100a12000ndkfz25BE72_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">疆式美学早餐 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">俯拍食物全景</li><li data-icon="📌">多巴胺装修背景</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>食物特写微距。Vlog开场</div>
+    </div><div class="spot-card">
+      <div class="spot-header"><strong>N39沙漠探险</strong><span class="spot-time">上午~下午</span></div>
+      <div class="spot-desc">塔克拉玛干沙漠深入体验</div>
+      <div class="img-grid"><img src="https://i0.hdslb.com/bfs/archive/047a46b9a854167dd64faba29b71fe11fae2b496.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://q1.itc.cn/q_70/images01/20241129/78106efb183348f7ac1bcb2d334c1226.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://q3.itc.cn/q_70/images01/20241129/4e1c806f43ae475abf6fda7057c22708.jpeg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">N39沙漠探险 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">沙丘线条做引导线</li><li data-icon="📌">沙丘顶剪影效果绝佳</li><li data-icon="📌">低角度骆驼+蓝天</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong><strong>注意防沙！</strong>镜头朝下会进沙。跟随模式拍行走</div>
+    </div><div class="spot-card">
+      <div class="spot-header"><strong>维吾尔族婚礼</strong><span class="spot-time">晚上</span></div>
+      <div class="spot-desc">当地真实婚礼，歌舞欢庆</div>
+      <div class="img-grid"><img src="https://pic.rmb.bdstatic.com/bjh/down/t-OonwA-N2CBF0BJ0WZ6lg0bc6c43fbdd82211acea91b301cfd48e.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://wx2.sinaimg.cn/mw690/53a969bely1hupmfxfcjfj20hf0cy7de.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://ww3.sinaimg.cn/mw690/006wEKM9ly1hs2z3jg2kxj30u01404fm.jpg" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">维吾尔族婚礼 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">连拍抓舞蹈瞬间</li><li data-icon="📌">先询问再拍</li><li data-icon="📌">抓拍欢笑/舞蹈/音乐</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>跟随模式拍舞蹈。连拍用手机</div>
+    </div>
+  </div>
+  
+  <div class="card fade-up">
+    <div class="card-title">👗 今日穿搭</div>
+    <div class="outfit-row"><div class="outfit-colors"><span class="outfit-dot" style="background:#E03030;"></span><span class="outfit-dot" style="background:#FAFAF8;"></span><span class="outfit-dot" style="background:#E89030;"></span></div><div class="outfit-text"><strong>沙漠：</strong>红/白色+民族风披肩。防风沙带面罩。<strong>婚礼：</strong>穿喜庆颜色融入气氛</div></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🍜 今日美食</div>
+    <div class="food-row"><span class="food-emoji">🍳</span><div class="food-info"><div class="food-name">疆式美学早餐</div><div class="food-desc">多巴胺装修·拍照超出片</div></div></div><div class="food-row"><span class="food-emoji">🏜️</span><div class="food-info"><div class="food-name">沙漠午餐</div><div class="food-desc">景区内/自备</div></div></div>
+  </div>
+  
+  <div class="alert warn"><span class="alert-icon">🏜️</span>沙漠防晒防风沙！Pocket 3注意防沙</div><div class="alert info"><span class="alert-icon">🧳</span><strong>今晚整理行李！</strong>明天CZ6804 11:20起飞需早起</div><div class="alert warn"><span class="alert-icon">✂️</span>刀具<strong>必须托运</strong></div>
+</section>
+<div class="divider"><span class="divider-line"></span><span class="divider-dot">📸</span><span class="divider-line"></span></div>
+
+<section class="day-section fade-up" id="day8">
+  <div class="day-hero">
+    <div class="day-hero-bg" style="background:linear-gradient(135deg,#C4654A,#D4A843,#5B8FA8);"></div>
+    <div class="day-hero-content">
+      <span class="day-hero-num">D8</span>
+      <div class="day-hero-title">再见喀什 · 带走西域的风</div>
+      <div class="day-hero-date">4/25 周六</div>
+    </div>
+  </div>
+  <div class="weather-bar fade-up">
+    <span class="wb-icon">☁️</span>
+    <span class="wb-temp">13~25°C</span>
+    <span class="wb-desc">阴天</span>
+    <div class="wb-tags"><span class="wb-tag info">✈️ 11:20起飞</span><span class="wb-tag warn">⏰ 需早起</span></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🗺️ 今日行程</div>
+    <div class="card-subtitle">最后的古城漫步→VIP送机→喀什→乌鲁木齐→广州</div>
+    <ul class="tip-list"><li data-icon="🌅">07:00 最后逛古城，清晨无人巷道是最好的告别</li><li data-icon="🎁">08:00 采买伴手礼（干果/围巾/手工艺品）</li><li data-icon="🚐">09:00 VIP专车送机</li><li data-icon="✈️">11:20 CZ6804 喀什→乌鲁木齐（约2h）</li><li data-icon="⏳">13:20 乌鲁木齐候机2.5h</li><li data-icon="✈️">15:45 CZ6899 乌鲁木齐→广州（约5h）</li><li data-icon="🏠">21:00 广州白云，回家！</li></ul>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">📷 景点与拍摄攻略</div>
+    <div class="card-subtitle">每个景点的拍照要点 · 点击图片可放大查看</div>
+    <div class="spot-card">
+      <div class="spot-header"><strong>清晨古城告别</strong><span class="spot-time">07:00</span></div>
+      <div class="spot-desc">无人巷道，最安静的古城</div>
+      <div class="img-grid"><img src="https://ak-d.tripcdn.com/images/0104k12000ndkg62q52F6_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://ak-d.tripcdn.com/images/0100512000ndkgk1zD302_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"><img src="https://ak-d.tripcdn.com/images/0100a12000ndkfz25BE72_W_1440_810_Q80.webp" alt="参考图" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">清晨古城告别 (图源Unsplash·点击放大)</div>
+      <ul class="tip-list"><li data-icon="📌">清晨柔光无游客</li><li data-icon="📌">最后一次框架构图</li><li data-icon="📌">拍段告别Vlog</li></ul>
+      <div class="pocket3-bar"><span class="p3-icon">📹</span><strong>Pocket 3：</strong>最后一段古城Vlog。跟随+延时混剪</div>
+    </div>
+  </div>
+  
+  <div class="card fade-up">
+    <div class="card-title">👗 今日穿搭</div>
+    <div class="outfit-row"><div class="outfit-colors"><span class="outfit-dot" style="background:#A89888;"></span></div><div class="outfit-text">舒适休闲装飞行。广州21:00落地约22°C</div></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">🍜 今日美食</div>
+    <div class="food-row"><span class="food-emoji">🎁</span><div class="food-info"><div class="food-name">伴手礼推荐</div><div class="food-desc">干果(巴旦木/核桃/红枣)·手工地毯·英吉沙小刀(需托运)·围巾·玫瑰花酱</div></div></div>
+  </div>
+  <div class="card fade-up">
+    <div class="card-title">✈️ 回程航班</div>
+    <div class="flight-card return"><span class="fl-icon">🛫</span><div class="fl-body">
+      <div class="fl-endpoint"><div class="fl-time">11:20</div><div class="fl-city">喀什</div><div class="fl-label">徕宁T2</div></div>
+      <div class="fl-line"></div>
+      <div class="fl-endpoint"><div class="fl-time">13:20</div><div class="fl-city">乌鲁木齐</div><div class="fl-label">天山</div></div>
+      <span class="fl-badge wait">CZ6804 · 约2h</span>
+    </div></div>
+    <div class="fl-connector">⏳ 乌鲁木齐中转候机约 2.5 小时</div>
+    <div class="flight-card return"><span class="fl-icon">🏠</span><div class="fl-body">
+      <div class="fl-endpoint"><div class="fl-time">15:45</div><div class="fl-city">乌鲁木齐</div><div class="fl-label">天山</div></div>
+      <div class="fl-line"></div>
+      <div class="fl-endpoint"><div class="fl-time">21:00</div><div class="fl-city">广州</div><div class="fl-label">白云</div></div>
+      <span class="fl-badge wait">CZ6899 · 约5h</span>
+    </div></div>
+  </div>
+  <div class="alert warn"><span class="alert-icon">✂️</span><strong>刀具必须托运！</strong></div><div class="alert danger"><span class="alert-icon">✈️</span><strong>喀什机场安检级别极高！</strong>携程安排起飞前3.5小时出发送机。早高峰可能堵车，一旦误机后果严重。CZ6804 11:20起飞→最晚07:50出发</div><div class="alert info"><span class="alert-icon">🏠</span>回广州好好休息，整理照片视频~</div>
+</section>
+<div class="divider"><span class="divider-line"></span><span class="divider-dot">✈️</span><span class="divider-line"></span></div>
+
+<section class="day-section fade-up" id="checklist">
+  <div style="text-align:center;margin-bottom:32px;">
+    <div style="font-size:36px;">🎒</div>
+    <h2 style="font-family:'Noto Serif SC',serif;font-size:28px;font-weight:700;">行李总清单</h2>
+    <p style="font-size:14px;color:var(--stone);">点击勾选，确保万无一失</p>
+  </div>
+  <div class="checklist-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div class="card"><div class="card-title">📋 证件必备</div><ul class="check-list">
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>身份证（检查站必查）</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>手机 + 充电宝×2 (20000mAh)</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>边防证材料</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>现金 500~1000 零钱</li>
+    </ul></div>
+    <div class="card"><div class="card-title">📸 拍摄装备</div><ul class="check-list">
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>DJI Pocket 3 + 电池×2</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>Pocket 3 三脚架/自拍杆</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>SD卡（≥128G空间）</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>镜头清洁布（沙漠防沙用）</li>
+    </ul></div>
+    <div class="card"><div class="card-title">🛡️ 防护类</div><ul class="check-list">
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>防晒霜 SPF50+</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>墨镜（高原+白沙湖必备）</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>润唇膏 + 保湿面霜</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>遮阳帽 / 渔夫帽</li>
+    </ul></div>
+    <div class="card"><div class="card-title">💊 健康类</div><ul class="check-list">
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>红景天（今天开始吃！）</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>感冒药、肠胃药、创可贴</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>葡萄糖口服液</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>暖宝宝 ×10 + 保温杯</li>
+    </ul></div>
+    <div class="card"><div class="card-title">👕 穿搭类</div><ul class="check-list">
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>速干保暖内衣 ×2</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>抓绒/轻薄羽绒 ×1</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>防风冲锋衣 ×1</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>中长款羽绒服 ×1</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>民族风围巾/披肩 ×2</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>保暖手套 + 防滑徒步鞋</li>
+    </ul></div>
+    <div class="card"><div class="card-title">💍 秘密物品</div><ul class="check-list">
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>蓝宝石戒指（内侧口袋）</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>头纱（折好藏包底）</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>巧克力/牛肉干/坚果</li>
+      <li><span class="check-box" onclick="toggleCheck(this)"></span>润喉糖</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer class="footer fade-up">
+  <div class="footer-emoji">🏔️</div>
+  <div class="footer-text">愿帕米尔的风，见证你们的故事</div>
+  <div class="footer-sub">今晚 23:30 出发，一路顺风 🌙</div>
+  <div class="footer-note">行程严格按照携程C线(p66907199)编排 · 天气数据来源中国气象局 · 攻略生成于 2026.04.17</div>
+</footer>
+</div>
+
+<nav class="nav-float">
+  <button class="nav-dot" title="D1" onclick="scrollTo('day1')"></button>
+  <button class="nav-dot" title="D2" onclick="scrollTo('day2')"></button>
+  <button class="nav-dot" title="D3" onclick="scrollTo('day3')"></button>
+  <button class="nav-dot" title="D4" onclick="scrollTo('day4')"></button>
+  <button class="nav-dot" title="D5💍" onclick="scrollTo('day5')"></button>
+  <button class="nav-dot" title="D6" onclick="scrollTo('day6')"></button>
+  <button class="nav-dot" title="D7" onclick="scrollTo('day7')"></button>
+  <button class="nav-dot" title="D8" onclick="scrollTo('day8')"></button>
+  <button class="nav-dot" title="行李" onclick="scrollTo('checklist')"></button>
+</nav>
+
+<script>
+function toggleCheck(e){e.classList.toggle("checked");var l=e.closest("li");l.style.opacity=e.classList.contains("checked")?"0.5":"1";l.style.textDecoration=e.classList.contains("checked")?"line-through":"none";}
+function scrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"});}
+function openLightbox(src){var lb=document.getElementById("lightbox");document.getElementById("lightbox-img").src=src;lb.classList.add("active");document.body.style.overflow="hidden";}
+function closeLightbox(){document.getElementById("lightbox").classList.remove("active");document.body.style.overflow="";}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbox();});
+var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add("visible");});},{threshold:0.08,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".fade-up").forEach(function(e){obs.observe(e);});
+var secs=["day1","day2","day3","day4","day5","day6","day7","day8","checklist"];
+var dots=document.querySelectorAll(".nav-dot");
+var nobs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var i=secs.indexOf(x.target.id);if(i>=0){dots.forEach(function(d){d.classList.remove("active");});dots[i]?.classList.add("active");}}});},{threshold:0.3});
+secs.forEach(function(id){var e=document.getElementById(id);if(e)nobs.observe(e);});
+</script>
+</body></html>
